@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-trimmer"
+version = "0.1.0"
+description = "Download and trim a YouTube video segment at the highest available quality."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+  "yt-dlp>=2025.1.15",
+  "imageio-ffmpeg>=0.5.1",
+]
+
+[project.scripts]
+youtube-trimmer = "youtube_trimmer.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
